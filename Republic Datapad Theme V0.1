@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="image:Sidebar icon" content="">
+    <title>Republic Intelligence</title>
+    <link rel="icon" type="image/png" href="https://64.media.tumblr.com/3f4dc1659df40d565717105af5542fb5/678647cec14d3e5d-34/s250x400/1ddbb8416a1c65205f403cbacb143df79400d33e.pnj">
+    <style>
+body {
+    background-color: #01151E;
+    font-family: Arial, sans-serif;
+    min-width: 750px;
+    overflow: hidden;
+    margin: 0;
+    height: 100vh;
+}
+header {
+    display: flex;
+}
+main {
+    display: flex;
+    min-height: 0;
+}
+h1 {
+    color: #b9f5fe;
+    font-size: 40px;
+    margin-bottom: 0px;
+}
+header h2 {
+    /*color: #6be2f8;*/
+    color: #98e6f8;
+    font-size: 30px;
+    margin-top: 0px;
+    margin-bottom: 0px;
+    font-weight: normal;
+}
+header div {
+    margin-top: 17px;
+}
+.cog {
+    width: 110px;
+    height: 110px;
+    margin: 30px 30px 0px 30px;
+}
+.divider-line {
+    display: flex;
+}
+.divider-left {
+    border-bottom: 2px solid #98e6f8;
+    border-right: 2px solid #98e6f8;
+    height: 25px;
+    min-width: 303px;
+    transform: skewX(-45deg);
+}
+.divider-right {
+    border-top: 2px solid #98e6f8;
+    border-left: 1px solid #98e6f8;
+    height: 25px;
+    width: 100%;
+    transform: skewX(-45deg);
+}
+
+main {
+    height: 100%;
+}
+.side-bar {
+    margin-left: 45px;
+    max-height: 100%;
+}
+nav {
+    direction: rtl;
+    max-height: 375px;
+    min-height: 375px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #98e6f8 transparent;
+    mask-image: linear-gradient(
+        to bottom,
+        transparent 0,
+        #01151E 20px,
+        #01151E calc(100% - 20px),
+        transparent 100%
+    );
+}
+nav ul {
+    direction: ltr;
+    }
+ul {
+    padding: 0px;
+}
+ul li {
+    list-style: none;
+    color: #98e6f8;
+    border: 1px solid #98e6f8;
+    font-size: 20px;
+    margin-top: 6px;
+    margin-bottom: 6px;
+    padding: 8px;
+    list-style-position: outside;
+    transition: 0.3s ease;
+    text-transform: uppercase;
+}
+ul li:hover {
+    box-shadow:
+        inset 0 0 30px #98e6f8;
+}
+a {
+    text-decoration: none;
+    display: block;
+}
+a:any-link {
+    color:#98e6f8;
+}
+li img {
+    height: 20px;
+    width: auto;
+    margin-right: 10px;
+}
+.side-image {
+    border: 1px solid #98e6f8;
+    padding: 20px;
+    width: 200px;
+    height: auto;
+    margin-top: 20px;
+    bottom: 10px;
+}
+
+.post-contents {
+    width: 100%;
+    max-height: 540px;
+    margin: -10px 50px 0 50px;
+    overflow-y: auto;
+    min-height: 0;
+    scrollbar-width: none;
+    mask-image: linear-gradient(
+        to bottom,
+        transparent 0,
+        #01151E 50px,
+        #01151E calc(100% - 50px),
+        transparent 100%
+    );
+}
+.posts {
+    color: #98e6f8;
+    border: 1px solid #98e6f8;
+    margin: 20px 0 20px 0;
+    padding: 20px;
+    
+    background-color: #98e6f81a;
+    box-shadow:
+        inset 0 0 20px #98e6f8;
+}
+.posts img, .posts video, .posts figure, .posts audio {
+    filter: grayscale(100%) sepia(100%) hue-rotate(160deg) saturate(200%);
+    opacity: 55%;
+}
+.posts img, .posts video, .posts figure, .posts audio, .posts iframe  {
+    object-fit: contain;
+    max-width: 100%;
+}
+figure p {
+    font-size: 10px;
+}
+.ask-form, .submit-form {
+    margin-top: 25px;
+}
+.question {
+    background-color: #98e6f81a;
+    padding: 2px;
+    
+}
+.asker-asks {
+    display: flex;
+    border-bottom: 1px solid #98e6f8;
+    padding: 5px;
+}
+.asker-asks p {
+    margin-left: 10px;
+}
+.asker-question {
+    margin-left: 10px;
+}
+.reblog-entry {
+    border-bottom: 1px solid #98e6f8;
+    margin-bottom: 5px;
+}
+.reblog-entry:last-child {
+    border-bottom: none;
+}
+.reblog-header {
+    display: flex;
+}
+.reblog-header a {
+    line-height: 32px;
+    margin-left: 5px;
+}
+.reblog-header a::after {
+    content: ":";
+}
+footer {
+    opacity: 60%;
+}
+.footer-top {
+    display: flex;
+    justify-content: space-evenly;
+    border-top: 1px solid #98e6f8;
+    margin-top: 10px;
+    padding-top: 10px;
+}
+.post-tags {
+    margin-top: 5px;
+}
+
+@media (max-height: 678px) {
+    nav {
+        max-height: 320px;
+        min-height: 320px;
+        direction: ltr;
+    }
+    nav ul {
+    direction: ltr;
+    }
+    .post-contents {
+        max-height: 700px;
+    }
+}
+    </style>
+</head>
+<body>
+    <header>
+        <img class="cog" src="https://64.media.tumblr.com/c04497ce2e54d123cbb9aeed00e36525/1db0ff8153943bf2-ab/s2048x3072/09f212a3fc906d71538e0740d10d013aa6d9d93b.pnj" height="300px" width="300px">
+        <div>
+            <h1>GALACTIC REPUBLIC</h1>
+            <h2>MILITARY INTELLIGENCE NETWORK</h2>
+        </div>
+    </header>
+    <div class="divider-line">
+        <!--I spent an hour in gimp tying to make a line. And then I realized I can use divs for that. I'm stoopy.-->
+        <div class="divider-left"></div>
+        <div class="divider-right"></div>
+    </div>
+    <main>
+        <div class="side-bar">
+            <!--Here are some extra icons if needed. https://www.tumblr.com/ct-9903-whatever/835855562041409537?source=share-->
+            <nav>
+                <ul>
+                    <li><a href="https://ct-placeholder.tumblr.com/"><img src="https://64.media.tumblr.com/4967c7bf4423d2791c199dda58b5b686/45e991bd5ec40c95-51/s400x600/de84713e58338f100fe6008e5918638fbffa98d1.pnj">HOME</a></li>
+                    {block:AskEnabled}
+                    <li><a href="/ask" title="Ask a Question"><img src="https://64.media.tumblr.com/0c3855c66251b407a5451cd2aeefd385/45e991bd5ec40c95-4d/s250x400/6b0d187ad03366c5b4b6ef62f9aea4336255c9ab.pnj">Query</a></li>
+                    {/block:AskEnabled}
+                    {block:SubmissionsEnabled}
+                    <li><a href="/submit" title="Submit Media"><img src="https://64.media.tumblr.com/118174bb3328c7bdcc90b3067449ca24/45e991bd5ec40c95-a9/s250x400/d940f6d0d0d13d4692bf6a8d21fa240eb5fa587b.pnj">SUBMIT REPORT</a></li>
+                    {/block:SubmissionsEnabled}
+                    
+                    {block:HasPages}
+                        {block:Pages}
+                            <li><a href="{URL}"><img src="{image:Sidebar icon}" alt="">{Label}</a></li>
+                        {/block:Pages}
+                    {/block:HasPages}
+                    <li><a href="/archive"><img src="https://64.media.tumblr.com/ef389f930a53b1a96e346a08bcee9c50/45e991bd5ec40c95-27/s400x600/f59de249ae9fd251b1c5bd2125beb5e1fc883519.pnj">ARCHIVE</a></li>
+                    
+                    <li><a href="https://www.tumblr.com/dashboard" title="Return to Dashboard"><img src="https://64.media.tumblr.com/67bc80e9f149102cd4836cb3f9a1a299/45e991bd5ec40c95-72/s250x400/166323b8badeec13ffd53585b12f620b256aadad.pnj">EXIT</a></li>
+                </ul>
+            </nav>
+            <img class="side-image" src="https://64.media.tumblr.com/e35383a61257cb370d41e3b54d94460e/a6ba843ac8a748b9-39/s2048x3072/37f34ae1a13dcc5b10d25f32e5cb89045c05d612.pnj" alt="A holographic display of a venator class star destroyer." title="Theme by Spicy">
+        </div>
+        
+        <div class="post-contents">
+        
+        {block:AskPage}
+    <section class="ask-page">
+        <div class="ask-form">
+            {AskForm}
+        </div>
+    </section>
+{/block:AskPage}
+
+{block:SubmitPage}
+    <section class="submit-page">
+    <div class="submit-form">
+        {SubmitForm}
+        </div>
+    </section>
+{/block:SubmitPage}
+  
+  {block:posts}
+  <article class="posts">
+      
+      {block:Text}
+                <div class="post text">
+                    {block:Title}
+                        <h3><a href="{Permalink}">{Title}</a></h3>
+                    {/block:Title}
+                    <!--Original Post-->
+                    {block:NotReblog}
+                        {Body}
+                    {/block:NotReblog}
+                    <!--Post is a reblog-->
+                    {block:RebloggedFrom}
+                        <div class="reblog-list">
+                            {block:Reblogs}
+                            <div class="reblog-entry">
+                                <div class="reblog-header">
+                                    {block:IsActive}
+                                    <img src="{PortraitURL-30}">
+                                        <a href="{Permalink}">{Username}</a>
+                                    {/block:IsActive}
+                                    {block:IsDeactivated}
+                                        <span>{Username}</span>
+                                    {/block:IsDeactivated}
+                                </div>
+                                <div class="reblog-body">{Body}</div>
+                            </div>
+                            {/block:Reblogs}
+                        </div>
+                    {/block:RebloggedFrom}
+                </div>
+            {/block:Text}
+
+            <!--All Answer posts including NPF-->
+            {block:Answer}
+                <div class="post answer">
+                    <div class="question">
+                        <div class="asker-asks">
+                            <img src="{AskerPortraitURL-64}">
+                            <p><b>{Asker}</b> Submited a query:</p>
+                        </div>
+                        <div class="asker-question">{Question}</div>
+                    </div>
+                    {block:Answerer}
+                        {Answer}
+                    {/block:Answerer}
+                    <!--Original Post-->
+                    {block:NotReblog}
+                        {Replies}
+                    {/block:NotReblog}
+                    <!--Post is a reblog-->
+                    {block:RebloggedFrom}
+                        <div class="reblog-list">
+                            {block:Reblogs}
+                            <div class="reblog-entry">
+                                <div class="reblog-header">
+                                    {block:IsActive}
+                                    <img src="{PortraitURL-30}">
+                                        <a href="{Permalink}">{Username}</a>
+                                    {/block:IsActive}
+                                    {block:IsDeactivated}
+                                        <span>{Username}</span>
+                                    {/block:IsDeactivated}
+                                </div>
+                                <div class="reblog-body">{Body}</div>
+                                </div>
+                            {/block:Reblogs}
+                        </div>
+                    {/block:RebloggedFrom}
+                </div>
+            {/block:Answer}
+
+            <!--Legacy Photo Posts-->
+            {block:Photo}
+                <div class="post photo">
+                    <img src="{PhotoURL-500}" alt="{PhotoAlt}"/>
+                    <!--Original Post-->
+                    {block:NotReblog}
+                        {Caption}
+                    {/block:NotReblog}
+                    <!--Post is a reblog-->
+                    {block:RebloggedFrom}
+                        <div class="reblog-list">
+                            {block:Reblogs}
+                            <div class="reblog-entry">
+                                <div class="reblog-header">
+                                    {block:IsActive}
+                                    <img src="{PortraitURL-30}">
+                                        <a href="{Permalink}">{Username}</a>
+                                    {/block:IsActive}
+                                    {block:IsDeactivated}
+                                        <span>{Username}</span>
+                                    {/block:IsDeactivated}
+                                </div>
+                                <div class="reblog-body">{Body}</div>
+                                </div>
+                            {/block:Reblogs}
+                        </div>
+                    {/block:RebloggedFrom}
+                </div>
+            {/block:Photo}
+
+            <!--Legacy Photoset Posts-->
+            {block:Photoset}
+                <div class="post photoset">
+                    {Photoset}
+                    <!--Original Post-->
+                    {block:NotReblog}
+                        {Caption}
+                    {/block:NotReblog}
+                    <!--Post is a reblog-->
+                    {block:RebloggedFrom}
+                        <div class="reblog-header">
+                            {block:Reblogs}
+                            <div class="reblog-entry">
+                                <div class="reblog-header">
+                                    {block:IsActive}
+                                    <img src="{PortraitURL-30}">
+                                        <a href="{Permalink}">{Username}</a>
+                                    {/block:IsActive}
+                                    {block:IsDeactivated}
+                                        <span>{Username}</span>
+                                    {/block:IsDeactivated}
+                                </div>
+                                <div class="reblog-body">{Body}</div>
+                                </div>
+                            {/block:Reblogs}
+                        </div>
+                    {/block:RebloggedFrom}
+                </div>
+            {/block:Photoset}
+
+            <!--Legacy Quote Posts-->
+            {block:Quote}
+                <div class="post quote">
+                    "{Quote}"
+                    {block:Source}
+                        <div class="source">{Source}</div>
+                    {/block:Source}
+                </div>
+            {/block:Quote}
+
+            <!--Legacy Link Posts-->
+            {block:Link}
+                <div class="post link">
+                    <a href="{URL}" class="link" {Target}>{Name}</a>
+                    <!--Original Post-->
+                    {block:NotReblog}
+                        {Description}
+                    {/block:NotReblog}
+                    <!--Post is a reblog-->
+                    {block:RebloggedFrom}
+                        <div class="reblog-list">
+                            {block:Reblogs}
+                            <div class="reblog-entry">
+                            <div class="reblog-header">
+                                {block:IsActive}
+                                <img src="{PortraitURL-30}">
+                                    <a href="{Permalink}">{Username}</a>
+                                {/block:IsActive}
+                                {block:IsDeactivated}
+                                    <span>{Username}</span>
+                                {/block:IsDeactivated}
+                            </div>
+                            <div class="reblog-body">{Body}</div>
+                            </div>
+                            {/block:Reblogs}
+                        </div>
+                    {/block:RebloggedFrom}
+                </div>
+            {/block:Link}
+
+            <!--Legacy Chat Posts-->
+            {block:Chat}
+                <div class="post chat">
+                    {block:Title}
+                        <h3><a href="{Permalink}">{Title}</a></h3>
+                    {/block:Title}
+
+                    <ul class="chat">
+                        {block:Lines}
+                            <li class="{Alt} user_{UserNumber}">
+                                {block:Label}
+                                    <span class="label">{Label}</span>
+                                {/block:Label}{Line}
+                            </li>
+                        {/block:Lines}
+                    </ul>
+                </div>
+            {/block:Chat}
+
+            <!--Legacy Video Posts-->
+            {block:Video}
+                <div class="post video">
+                    {Video-700}
+                    <!--Original Post-->
+                    {block:NotReblog}
+                        {Description}
+                    {/block:NotReblog}
+                    <!--Post is a reblog-->
+                    {block:RebloggedFrom}
+                        <div class="reblog-list">
+                            {block:Reblogs}
+                            <div class="reblog-entry">
+                                <div class="reblog-header">
+                                    {block:IsActive}
+                                    <img src="{PortraitURL-30}">
+                                        <a href="{Permalink}">{Username}</a>
+                                    {/block:IsActive}
+                                    {block:IsDeactivated}
+                                        span>{Username}</span>
+                                    {/block:IsDeactivated}
+                                </div>
+                                <div class="reblog-body">{Body}</div>
+                                </div>
+                            {/block:Reblogs}
+                        </div>
+                    {/block:RebloggedFrom}
+                </div>
+            {/block:Video}
+
+            <!--Legacy Audio Posts-->
+            {block:Audio}
+                <div class="post audio">
+                
+                    {AudioEmbed}
+                    
+                    <!--Original Post-->
+                    {block:NotReblog}
+                        {Description}
+                    {/block:NotReblog}
+                    <!--Post is a reblog-->
+                    {block:RebloggedFrom}
+                        <div class="reblog-list">
+                            {block:Reblogs}
+                            <div class="reblog-entry">
+                                <div class="reblog-header">
+                                    {block:IsActive}
+                                    <img src="{PortraitURL-30}">
+                                        <a href="{Permalink}">{Username}</a>
+                                    {/block:IsActive}
+                                    {block:IsDeactivated}
+                                        <span>{Username}</span>
+                                    {/block:IsDeactivated}
+                                </div>
+                                <div class="reblog-body">{Body}</div>
+                                </div>
+                            {/block:Reblogs}
+                        </div>
+                    {/block:RebloggedFrom}
+                </div>
+            {/block:Audio}
+            
+            {block:Date}
+                <footer class="post-footer">
+                <div class="footer-top">
+                    {block:NoteCount}
+                        <a class="post-notes" href="{Permalink}#notes">{NoteCountWithLabel}</a>
+                    {/block:NoteCount}
+                    <a class="share-action" href="https://www.tumblr.com/share/link?url={URLEncodedPermalink}&amp;name={URLEncodedTitle}" target="_blank" rel="noopener noreferrer" title="Share">SHARE</a>
+                        <span class="reblog-action">{ReblogButton size="20" color="white"}</span>
+                        <span class="like-action">{LikeButton size="20" color="white"}</span>
+                    </div>
+                    {block:HasTags}
+                        <div class="post-tags">
+                            {block:Tags}
+                                <a class="post-tag" href="{TagURL}">#{Tag}</a>
+                            {/block:Tags}
+                        </div>
+                    {/block:HasTags}
+                </footer>
+            {/block:Date}
+  </article>
+  {/block:posts}
+        </div>
+    </main>
+</body>
+</html>
